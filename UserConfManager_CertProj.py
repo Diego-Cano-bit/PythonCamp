@@ -1,3 +1,7 @@
+# ---------------------------------------------------------------------------
+# Commented by Antigravity
+# ---------------------------------------------------------------------------
+
 '''In this lab, you will build a User Configuration Manager that allows users to manage their settings such as theme, language, and notifications. 
 You will implement functions to add, update, delete, and view user settings.
 
@@ -78,15 +82,26 @@ Task:25. view_settings should return formatted settings for a non-empty dictiona
 Task:26. view_settings should capitalize the first letter of each setting name.
 Task:27. view_settings should display the correct results and end with a newline character.'''
 
+# ---------------------------------------------------------------------------
+# Sample data: dictionary storing initial user configuration preferences
+# ---------------------------------------------------------------------------
 test_settings = {
     'theme': 'Dark',
     'language': 'English',
     'notifications': 'On'
 }
 
+# ---------------------------------------------------------------------------
+# Display each key-value pair in the sample settings dictionary
+# ---------------------------------------------------------------------------
 for options in test_settings.items():
     print(options)
 
+# ---------------------------------------------------------------------------
+# Function: add_setting
+# Adds a new (key, value) pair in lowercase to the settings dictionary if
+# the key does not already exist, and returns a status message.
+# ---------------------------------------------------------------------------
 def add_setting(setting, options):
     (key, value) = options
     key = key.lower()
@@ -97,6 +112,11 @@ def add_setting(setting, options):
         setting[key] = value
         return (f'''Setting '{key}' added with value '{value}' successfully!''')
 
+# ---------------------------------------------------------------------------
+# Function: update_setting
+# Updates an existing key's value (both converted to lowercase) in the
+# settings dictionary, or returns an error message if the key is missing.
+# ---------------------------------------------------------------------------
 def update_setting(setting, options):
     (key, value) = options
     key = key.lower()
@@ -107,6 +127,11 @@ def update_setting(setting, options):
     else:
         return(f'''Setting '{key}' does not exist! Cannot update a non-existing setting.''')
 
+# ---------------------------------------------------------------------------
+# Function: delete_setting
+# Removes a setting by its lowercase key if it exists in the dictionary,
+# otherwise returns a not-found message.
+# ---------------------------------------------------------------------------
 def delete_setting(setting, key):
     key = key.lower()
     if key in setting:
@@ -115,6 +140,11 @@ def delete_setting(setting, key):
     else:
         return(f'Setting not found!')
 
+# ---------------------------------------------------------------------------
+# Function: view_settings
+# Formats all current settings into a multi-line string with capitalized
+# keys, or returns a fallback message when the dictionary is empty.
+# ---------------------------------------------------------------------------
 def view_settings(setting):
     if not setting:
         return('No settings available.')

@@ -1,3 +1,11 @@
+# ---------------------------------------------------------------------------
+# Commented by Antigravity
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# Inspect an email address by finding '@', extracting the username, and
+# checking for required substrings
+# ---------------------------------------------------------------------------
 email = 'alice.johnson@company.com'
 print(f'Email: {email}')
 
@@ -13,6 +21,10 @@ print(f'Has @ symbol: {has_at}')
 has_com = '.com' in email
 print(f'Has .com: {has_com}')
 
+# ---------------------------------------------------------------------------
+# Clean up extra whitespace and fix capitalization for names, emails, and
+# job titles
+# ---------------------------------------------------------------------------
 messy_name = '  sARaH dAVis  '
 print(f"Original name: '{messy_name}'")
 
@@ -31,6 +43,10 @@ job_title = 'sOFTWARE ENGINEER'
 clean_title = job_title.capitalize()
 print(f'Job title: {clean_title}')
 
+# ---------------------------------------------------------------------------
+# Extract the username from the cleaned email and convert it into a
+# formatted display name
+# ---------------------------------------------------------------------------
 at_pos = clean_email.find('@')
 email_user = clean_email[:at_pos]
 
@@ -40,11 +56,17 @@ print(f'Username: {email_user}')
 display_name = email_user.replace('.', ' ').title()
 print(f'Display name: {display_name}')
 
+# ---------------------------------------------------------------------------
+# Remove dashes from a phone number using replace()
+# ---------------------------------------------------------------------------
 phone = '123-456-7890'
 phone_clean = phone.replace('-', '')
 print(f'Phone with dashes: {phone}')
 print(f'Phone without dashes: {phone_clean}')
 
+# ---------------------------------------------------------------------------
+# Split an address string into a list of parts, then rejoin them with ' | '
+# ---------------------------------------------------------------------------
 full_address = '123 Main Street, Springfield, IL'
 address_parts = full_address.split(', ')
 print(f'Address parts: {address_parts}')
@@ -52,6 +74,9 @@ print(f'Address parts: {address_parts}')
 rejoined = ' | '.join(address_parts)
 print(f'Rejoined: {rejoined}')
 
+# ---------------------------------------------------------------------------
+# Validate string prefixes, suffixes, letter casing, and character counts
+# ---------------------------------------------------------------------------
 employee_code = 'EMP-2024-SD'
 starts_with_emp = employee_code.startswith('EMP')
 ends_with_com = clean_email.endswith('.com')

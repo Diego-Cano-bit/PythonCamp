@@ -1,3 +1,7 @@
+# ---------------------------------------------------------------------------
+# Commented by Antigravity
+# ---------------------------------------------------------------------------
+
 """You should define an abstract class named Player that inherits from the abc.ABC class.
 
 The Player class should have an __init__ method that sets:
@@ -55,15 +59,31 @@ Passed:23. The Pawn's __init__ method should set the moves attribute to a list o
 Passed:24. The Pawn class should have a level_up method.
 Passed:25. The Pawn's level_up method should add the four diagonal movements of 1 unit to the moves attribute."""
 
+# ---------------------------------------------------------------------------
+# Imports
+# Bring in ABC/abstractmethod for abstract base classes and random for moves.
+# ---------------------------------------------------------------------------
 from abc import ABC, abstractmethod
 import random
 
+# ---------------------------------------------------------------------------
+# Player Abstract Base Class
+# Defines the shared movement and path-tracking behavior for all player types.
+# ---------------------------------------------------------------------------
 class Player(ABC):
+    # -----------------------------------------------------------------------
+    # Constructor: initializes an empty moves list, starting position (0, 0),
+    # and a path history starting at the initial position.
+    # -----------------------------------------------------------------------
     def __init__(self):
         self.moves = []
         self.position = (0,0)
         self.path = [self.position]
 
+    # -----------------------------------------------------------------------
+    # make_move: picks a random move, updates the player's position, records
+    # it in the path history, and returns the new position.
+    # -----------------------------------------------------------------------
     def make_move(self):
         dx, dy = random.choice(self.moves)
         x , y = self.position
@@ -71,11 +91,23 @@ class Player(ABC):
         self.path.append(self.position)
         return self.position
 
+    # -----------------------------------------------------------------------
+    # level_up: abstract method that subclasses must implement to unlock
+    # additional moves.
+    # -----------------------------------------------------------------------
     @abstractmethod
     def level_up(self):
         pass
 
+# ---------------------------------------------------------------------------
+# Pawn Subclass
+# A concrete Player that starts with 1-unit moves in the four cardinal
+# directions (up, down, left, right).
+# ---------------------------------------------------------------------------
 class Pawn(Player):
+    # -----------------------------------------------------------------------
+    # Constructor: calls Player.__init__ and sets the initial cardinal moves.
+    # -----------------------------------------------------------------------
     def __init__(self):
         super().__init__()
         self.moves = [(0, 1), (0, -1), (-1, 0), (1, 0)]

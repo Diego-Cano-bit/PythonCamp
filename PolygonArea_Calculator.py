@@ -1,3 +1,7 @@
+# ---------------------------------------------------------------------------
+# Commented by Antigravity
+# ---------------------------------------------------------------------------
+
 '''You should create a Rectangle class.
 
 When a Rectangle object is created, it should be initialized with width and height attributes. The class should also contain the 
@@ -56,19 +60,36 @@ Passed:21. Rectangle(4,8).get_amount_inside(Rectangle(3, 6)) should return 1.
 Passed:22. Rectangle(2,3).get_amount_inside(Rectangle(3, 6)) should return 0.'''
 
 
+# ---------------------------------------------------------------------------
+# Class: Rectangle
+# Represents a rectangle defined by its width and height, with methods to
+# calculate geometry, draw an ASCII picture, and fit other shapes inside it.
+# ---------------------------------------------------------------------------
 class Rectangle:
+    # -----------------------------------------------------------------------
+    # Constructor: initializes the rectangle's width and height attributes
+    # -----------------------------------------------------------------------
     def __init__(self,width,height):
         self.width = width
         self.height = height
 
+    # -----------------------------------------------------------------------
+    # String representation: returns a readable description of the rectangle
+    # -----------------------------------------------------------------------
     def __str__(self):
         return f"Rectangle(width={self.width}, height={self.height})"
 
+    # -----------------------------------------------------------------------
+    # Setters: update the rectangle's width or height
+    # -----------------------------------------------------------------------
     def set_width(self,width):
         self.width = width
     def set_height(self,height):
         self.height = height
 
+    # -----------------------------------------------------------------------
+    # Geometry calculations: area, perimeter, and diagonal length
+    # -----------------------------------------------------------------------
     def get_area(self):
         return self.width * self.height
     def get_perimeter(self):
@@ -76,6 +97,10 @@ class Rectangle:
     def get_diagonal(self):
         return (self.width ** 2 + self.height ** 2) ** 0.5   
 
+    # -----------------------------------------------------------------------
+    # Drawing and fitting: builds a '*' text picture and counts how many
+    # times another shape fits inside without rotating
+    # -----------------------------------------------------------------------
     def get_picture(self):
         if self.width > 50 or self.height > 50:
             return 'Too big for picture.'
@@ -83,10 +108,20 @@ class Rectangle:
     def get_amount_inside(self,shape):
         return (self.width // shape.width) * (self.height // shape.height)
 
+# ---------------------------------------------------------------------------
+# Class: Square (subclass of Rectangle)
+# A square is a special rectangle where width and height are always equal.
+# ---------------------------------------------------------------------------
 class Square(Rectangle):
+    # -----------------------------------------------------------------------
+    # Constructor: passes the same side length as both width and height
+    # -----------------------------------------------------------------------
     def __init__(self, side):
         super().__init__(side,side)
 
+    # -----------------------------------------------------------------------
+    # Setters: keep width and height synchronized whenever a side changes
+    # -----------------------------------------------------------------------
     def set_side(self,side):
         self.width = side
         self.height = side
@@ -95,9 +130,15 @@ class Square(Rectangle):
     def set_height(self,height):
         self.set_side(height)
 
+    # -----------------------------------------------------------------------
+    # String representation: displays the square using its side length
+    # -----------------------------------------------------------------------
     def __str__(self):
         return f'Square(side={self.width})'
 
+# ---------------------------------------------------------------------------
+# Example usage: test Rectangle and Square methods and print the results
+# ---------------------------------------------------------------------------
 rect = Rectangle(10, 5)
 print(rect.get_area())
 rect.set_height(3)

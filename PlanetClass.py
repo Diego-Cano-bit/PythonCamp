@@ -1,3 +1,7 @@
+# ---------------------------------------------------------------------------
+# Commented by Antigravity
+# ---------------------------------------------------------------------------
+
 '''Objective: Fulfill the user stories below and get all the tests to pass to complete the lab.
 
 User Stories:
@@ -40,7 +44,15 @@ Passed:17. You should create three instances of the Planet class named planet_1,
 Passed:18. You should print each planet object in its own print() call to see the __str__ method output.
 Passed:19. You should call the orbit method on each planet object directly inside its own print() call to print the result.'''
 
+# ---------------------------------------------------------------------------
+# Planet Class
+# Represents a planet with a validated name, planet type, and host star.
+# ---------------------------------------------------------------------------
 class Planet:
+    # -----------------------------------------------------------------------
+    # Constructor: validates that all arguments are non-empty strings, then
+    # stores them as instance attributes.
+    # -----------------------------------------------------------------------
     def __init__(self,name,planet_type,star):
         if not isinstance(name, str) or not isinstance(planet_type,str) or not isinstance(star,str):
             raise TypeError('name, planet type, and star must be strings')
@@ -51,12 +63,22 @@ class Planet:
         self.planet_type = planet_type
         self.star = star
     
+    # -----------------------------------------------------------------------
+    # orbit: returns a message describing the planet orbiting its star.
+    # -----------------------------------------------------------------------
     def orbit(self):
         return(f'{self.name} is orbiting around {self.star}...')
 
+    # -----------------------------------------------------------------------
+    # __str__: returns a formatted summary of the planet for print().
+    # -----------------------------------------------------------------------
     def __str__(self):
         return f'Planet: {self.name} | Type: {self.planet_type} | Star: {self.star}'
 
+# ---------------------------------------------------------------------------
+# Create Planet Instances & Display Info
+# Instantiate three planets, print their summaries, and show their orbits.
+# ---------------------------------------------------------------------------
 planet_1 = Planet("Earth","Round","Sun")
 planet_2 = Planet("Mars","Round","Sun")
 planet_3 = Planet("Jupiter","Round","Sun")

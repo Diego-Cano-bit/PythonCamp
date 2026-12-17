@@ -1,5 +1,12 @@
+# ---------------------------------------------------------------------------
+# Commented by Antigravity
+# ---------------------------------------------------------------------------
+
 import re
 
+# ---------------------------------------------------------------------------
+# Sample list of patient medical records to validate
+# ---------------------------------------------------------------------------
 medical_records = [
     {
         'patient_id': 'P1001',
@@ -35,6 +42,10 @@ medical_records = [
     }
 ]
 
+# ---------------------------------------------------------------------------
+# Check each field of a single medical record against its required type and
+# format rules, returning a list of any invalid field names
+# ---------------------------------------------------------------------------
 def find_invalid_records(
     patient_id, age, gender, diagnosis, medications, last_visit_id
 ):
@@ -49,6 +60,10 @@ def find_invalid_records(
     }
     return [key for key, value in constraints.items() if not value]
 
+# ---------------------------------------------------------------------------
+# Validate a sequence of medical record dictionaries: verify structure,
+# required keys, and field values for every entry
+# ---------------------------------------------------------------------------
 def validate(data):
     is_sequence = isinstance(data, (list, tuple))
 
@@ -61,6 +76,9 @@ def validate(data):
         ['patient_id', 'age', 'gender', 'diagnosis', 'medications', 'last_visit_id']
     )
 
+    # -----------------------------------------------------------------------
+    # Loop through each record to check its type, keys, and field values
+    # -----------------------------------------------------------------------
     for index, dictionary in enumerate(data):
         if not isinstance(dictionary, dict):
             print(f'Invalid format: expected a dictionary at position {index}.')
@@ -84,4 +102,7 @@ def validate(data):
     print('Valid format.')
     return True
 
+# ---------------------------------------------------------------------------
+# Run validation on the sample medical records
+# ---------------------------------------------------------------------------
 validate(medical_records)

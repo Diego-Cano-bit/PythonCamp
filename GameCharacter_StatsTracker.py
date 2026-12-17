@@ -1,3 +1,7 @@
+# ---------------------------------------------------------------------------
+# Commented by Antigravity
+# ---------------------------------------------------------------------------
+
 '''Create a class named GameCharacter that represents a game character and manages character stats.
 
 The GameCharacter class should be initialized with only one argument: the character's name. When instantiated, a new GameCharacter object 
@@ -78,17 +82,29 @@ Passed:43. The __str__ method should have only one parameter, self.
 Passed:44. Your __str__ method should return a string with the character's stats using the provided format'''
 
 
+# ---------------------------------------------------------------------------
+# GameCharacter class: tracks a character's name, health, mana, and level
+# ---------------------------------------------------------------------------
 class GameCharacter:
+    # -----------------------------------------------------------------------
+    # Initialize a new character with default starting stats
+    # -----------------------------------------------------------------------
     def __init__(self,name):
         self._name = name
         self._health = 100
         self._mana = 50
         self._level = 1
 
+    # -----------------------------------------------------------------------
+    # Read-only property for the character's name
+    # -----------------------------------------------------------------------
     @property
     def name(self):
         return self._name
 
+    # -----------------------------------------------------------------------
+    # Health property: getter and setter that clamps health between 0 and 100
+    # -----------------------------------------------------------------------
     @property 
     def health(self):
         return self._health
@@ -102,6 +118,9 @@ class GameCharacter:
         else:
             self._health = new_health
 
+    # -----------------------------------------------------------------------
+    # Mana property: getter and setter that clamps mana between 0 and 50
+    # -----------------------------------------------------------------------
     @property
     def mana(self):
         return self._mana
@@ -115,15 +134,24 @@ class GameCharacter:
         else: 
             self._mana = new_mana
 
+    # -----------------------------------------------------------------------
+    # Read-only property for the character's current level
+    # -----------------------------------------------------------------------
     @property
     def level(self):
         return self._level
 
+    # -----------------------------------------------------------------------
+    # Increase level by 1, restore health and mana to full, and announce it
+    # -----------------------------------------------------------------------
     def level_up(self):
         self._level += 1
         self.health = 100
         self.mana = 50
         print(f"{self._name} leveled up to {self._level}!")
 
+    # -----------------------------------------------------------------------
+    # Return a readable summary of the character's current stats
+    # -----------------------------------------------------------------------
     def __str__(self):
         return f'Name: {self._name}\nLevel: {self._level}\nHealth: {self._health}\nMana: {self._mana}'

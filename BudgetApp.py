@@ -1,3 +1,7 @@
+# ---------------------------------------------------------------------------
+# Commented by Antigravity
+# ---------------------------------------------------------------------------
+
 '''In this lab, you will build a simple budget app that tracks spending in different categories and can show the relative spending percentage on a graph.
 
 Objective: Fulfill the user stories below and get all the tests to pass to complete the lab.
@@ -56,14 +60,24 @@ Test:23. The create_spend_chart chart should not have a newline character at the
 Test:24. The create_spend_chart chart should have each category name written vertically below the bar. Each line should have the same length, each category should be separated by two spaces, with two additional spaces after the final category.
 Test:25. create_spend_chart should return a different chart representation. Check that all spacing is exact. Open your browser console with F12 for more details.'''
 
+# ---------------------------------------------------------------------------
+# Category class: represents a budget category and its transaction ledger
+# ---------------------------------------------------------------------------
 class Category:
+    # Initialize the category with a name and an empty list of transactions
     def __init__(self,name):
         self.name = name
         self.ledger = []
     
+    # -----------------------------------------------------------------------
+    # Add a positive deposit entry to the ledger
+    # -----------------------------------------------------------------------
     def deposit(self,amount,description = ''):
         self.ledger.append({'amount': amount, 'description': description})
     
+    # -----------------------------------------------------------------------
+    # Record a withdrawal as a negative amount if sufficient funds exist
+    # -----------------------------------------------------------------------
     def withdraw(self,amount,description = ''):
         if not self.check_funds(amount):
             return False
@@ -71,12 +85,18 @@ class Category:
             self.ledger.append({'amount': -amount, 'description': description})
             return True
 
+    # -----------------------------------------------------------------------
+    # Calculate the current balance by summing all amounts in the ledger
+    # -----------------------------------------------------------------------
     def get_balance(self):
         total = 0
         for entry in self.ledger:
             total += entry['amount'] 
         return total
     
+    # -----------------------------------------------------------------------
+    # Transfer funds from this category to another Category instance
+    # -----------------------------------------------------------------------
     def transfer(self,amount,destination):
         if self.check_funds(amount):
             self.withdraw(amount,f'Transfer to {destination.name}')
@@ -85,12 +105,18 @@ class Category:
         else:
             return False
 
+    # -----------------------------------------------------------------------
+    # Check whether the category has enough funds for a given amount
+    # -----------------------------------------------------------------------
     def check_funds(self,amount):
         if amount > self.get_balance():
             return False
         else:
             return True
 
+    # -----------------------------------------------------------------------
+    # Format the category ledger as a readable receipt when printed
+    # -----------------------------------------------------------------------
     def __str__(self):
         title_line = self.name.center(30, "*")
         ledger_lines = []
@@ -101,11 +127,17 @@ class Category:
         total_line = f"Total: {self.get_balance()}"
         return "\n".join([title_line, *ledger_lines, total_line])
                      
+# ---------------------------------------------------------------------------
+# Spend chart function: builds a vertical bar chart of spending percentages
+# ---------------------------------------------------------------------------
 def create_spend_chart(categories):
     lines = ["Percentage spent by category"]
     spents = []
     percentages = []
 
+    # -----------------------------------------------------------------------
+    # Step 1: Sum up total withdrawals (negative amounts) for each category
+    # -----------------------------------------------------------------------
     for category in categories:
         spent = 0
         for entry in category.ledger:
@@ -113,6 +145,9 @@ def create_spend_chart(categories):
                 spent += abs(entry["amount"])
         spents.append(spent)
 
+    # -----------------------------------------------------------------------
+    # Step 2: Convert each category's spending to a percentage rounded down to 10
+    # -----------------------------------------------------------------------
     total_spent = sum(spents)
     for s in spents:
         if total_spent > 0:
@@ -121,6 +156,9 @@ def create_spend_chart(categories):
             perc = 0
         percentages.append(perc)
 
+    # -----------------------------------------------------------------------
+    # Step 3: Build the y-axis (100 down to 0) and plot 'o' bars for each category
+    # -----------------------------------------------------------------------
     for level in range(100, -1, -10):
         row = f"{level:>3}| "
         for perc in percentages:
@@ -130,8 +168,12 @@ def create_spend_chart(categories):
                 row += "   "
         lines.append(row)
 
+    # Add the horizontal divider line beneath the bars
     lines.append("    " + "-" * (3 * len(categories) + 1))
 
+    # -----------------------------------------------------------------------
+    # Step 4: Write category names vertically beneath the horizontal axis
+    # -----------------------------------------------------------------------
     max_len = max(len(cat.name) for cat in categories)
     for i in range(max_len):
         name_row = "     "

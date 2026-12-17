@@ -1,3 +1,10 @@
+# ---------------------------------------------------------------------------
+# Commented by Antigravity
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# Custom exception raised when an invalid object is added to MediaCatalogue
+# ---------------------------------------------------------------------------
 class MediaError(Exception):
     """Custom exception for media-related errors."""
     
@@ -5,6 +12,9 @@ class MediaError(Exception):
         super().__init__(message)
         self.obj = obj
 
+# ---------------------------------------------------------------------------
+# Movie class: validates and stores details for a single movie
+# ---------------------------------------------------------------------------
 class Movie:
     """Parent class representing a movie."""
     
@@ -26,6 +36,9 @@ class Movie:
     def __str__(self):
         return f'{self.title} ({self.year}) - {self.duration} min, {self.director}'
 
+# ---------------------------------------------------------------------------
+# TVSeries class: inherits from Movie and adds season and episode counts
+# ---------------------------------------------------------------------------
 class TVSeries(Movie):
     """Child class representing an entire TV series."""
     
@@ -43,23 +56,35 @@ class TVSeries(Movie):
     def __str__(self):
         return f'{self.title} ({self.year}) - {self.seasons} seasons, {self.total_episodes} episodes, {self.duration} min avg, {self.director}'
 
+# ---------------------------------------------------------------------------
+# MediaCatalogue class: stores, filters, and formats Movie and TVSeries items
+# ---------------------------------------------------------------------------
 class MediaCatalogue:
     """A catalogue that can store different types of media items."""
     
     def __init__(self):
         self.items = []
     
+    # -----------------------------------------------------------------------
+    # Add a Movie or TVSeries to the catalogue, or raise MediaError if invalid
+    # -----------------------------------------------------------------------
     def add(self, media_item):
         if not isinstance(media_item, Movie):
             raise MediaError('Only Movie or TVSeries instances can be added', media_item)
         self.items.append(media_item)
     
+    # -----------------------------------------------------------------------
+    # Filter methods: return only Movie objects or only TVSeries objects
+    # -----------------------------------------------------------------------
     def get_movies(self):
         return [item for item in self.items if type(item) is Movie]
     
     def get_tv_series(self):
         return [item for item in self.items if isinstance(item, TVSeries)]
     
+    # -----------------------------------------------------------------------
+    # Format the entire catalogue into a readable list grouped by media type
+    # -----------------------------------------------------------------------
     def __str__(self):
         if not self.items:
             return 'Media Catalogue (empty)'
@@ -80,6 +105,10 @@ class MediaCatalogue:
         
         return result
 
+# ---------------------------------------------------------------------------
+# Example usage: create a catalogue, add movies and TV series, and handle
+# any validation or media errors
+# ---------------------------------------------------------------------------
 catalogue = MediaCatalogue()
 
 try:

@@ -1,3 +1,7 @@
+# ---------------------------------------------------------------------------
+# Commented by Antigravity
+# ---------------------------------------------------------------------------
+
 '''In this lab you will practice the basics of Python by building a small app that creates a number pattern.
 
 Objective: Fulfill the user stories below and get all the tests to pass to complete the lab.
@@ -19,7 +23,16 @@ Task:6. number_pattern should return a space-separated list of numbers for any p
 Task:7. number_pattern should return Argument must be an integer value. when passed a value that is not an integer.
 Task:8. number_pattern should return Argument must be an integer greater than 0. when passed a non-positive integer.'''
 
+# ---------------------------------------------------------------------------
+# number_pattern Function
+# Validates that n is a positive integer, then builds and returns a
+# space-separated string of numbers from 1 up to n.
+# ---------------------------------------------------------------------------
 def number_pattern(n):
+    # -----------------------------------------------------------------------
+    # Input Validation
+    # Reject non-integers (including booleans) and numbers less than 1.
+    # -----------------------------------------------------------------------
     if not isinstance(n, int) or isinstance(n, bool):
         return('Argument must be an integer value.')
     elif n < 1:
@@ -28,7 +41,15 @@ def number_pattern(n):
   #  for number in range(1, n + 1):
    #     num_list.append(str(number))
     #return ' '.join(num_list)
+    # -----------------------------------------------------------------------
+    # Build & Return Pattern
+    # Convert each number from 1 to n into a string and join with spaces.
+    # -----------------------------------------------------------------------
     return ' '.join([str(num) for num in range(1, n + 1)])
 
+# ---------------------------------------------------------------------------
+# Example Output
+# Test the function with sample positive integers.
+# ---------------------------------------------------------------------------
 print(number_pattern(4))
 print(number_pattern(12))

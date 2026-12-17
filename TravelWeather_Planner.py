@@ -1,3 +1,6 @@
+# ---------------------------------------------------------------------------
+# Commented by Antigravity
+# ---------------------------------------------------------------------------
 
 """ For this lab, you will use conditional statements to determine whether commuting is possible based on the weather, the distance to travel, and the availability of a vehicle.
 
@@ -55,12 +58,19 @@ Task:22. When the distance is greater than 6 miles and a ride share app is avail
 Task:23. When the distance is greater than 6 miles and a car is available, the program should print True.
 Task:24. When the distance is greater than 6 miles and neither a car nor a ride-share app is available, the program should print False."""
 
+# ---------------------------------------------------------------------------
+# Input variables: distance to travel, weather condition, and available transport
+# ---------------------------------------------------------------------------
 distance_mi = 0
 is_raining = False
 has_bike = False
 has_car = True
 has_ride_share_app = True
 
+# ---------------------------------------------------------------------------
+# Decision logic: evaluate distance categories from shortest to longest
+# to print 'True' if commuting is possible, or 'False' otherwise
+# ---------------------------------------------------------------------------
 if not distance_mi:
     print('False')
 elif distance_mi <= 1 and is_raining == False:

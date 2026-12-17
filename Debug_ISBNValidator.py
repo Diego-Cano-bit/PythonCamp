@@ -1,3 +1,7 @@
+# ---------------------------------------------------------------------------
+# Commented by Antigravity
+# ---------------------------------------------------------------------------
+
 """The ISBN (International Standard Book Number) is a unique identifier assigned to commercial books. It is either 10 or 13 characters long.
  The last character is a check digit, which is calculated from the digits before it, known as the main digits.
 
@@ -72,10 +76,15 @@ Test:18. When the user enters 9971502100,10, you should see the message Valid IS
 Test:19. When the user enters 080442957X,10, you should see the message Valid ISBN Code.
 Test:20. When the user enters 9781947172104,13, you should see the message Valid ISBN Code."""
 
+# ---------------------------------------------------------------------------
+# Validate an ISBN-10 or ISBN-13 code by comparing its check digit
+# ---------------------------------------------------------------------------
 def validate_isbn(isbn, length):
+    # Verify the ISBN matches the expected length
     if len(isbn) != length:
         print(f'ISBN-{length} code should be {length} digits long.')
         return
+    # Split the ISBN into its main digits and its final check digit
     main_digits = isbn[0:length-1]
     given_check_digit = isbn[length-1]
     try:
@@ -93,6 +102,10 @@ def validate_isbn(isbn, length):
         print('Valid ISBN Code.')
     else:
         print('Invalid ISBN Code.')
+
+# ---------------------------------------------------------------------------
+# Calculate the expected check digit for an ISBN-10 code
+# ---------------------------------------------------------------------------
 def calculate_check_digit_10(main_digits_list):
     # Note: You don't have to fully understand the logic in this function.
     digits_sum = 0
@@ -112,6 +125,10 @@ def calculate_check_digit_10(main_digits_list):
     else:
         expected_check_digit = str(result)
     return expected_check_digit
+
+# ---------------------------------------------------------------------------
+# Calculate the expected check digit for an ISBN-13 code
+# ---------------------------------------------------------------------------
 def calculate_check_digit_13(main_digits_list):
     # Note: You don't have to fully understand the logic in this function.
     digits_sum = 0
@@ -131,9 +148,14 @@ def calculate_check_digit_13(main_digits_list):
     else:
         expected_check_digit = str(result)
     return expected_check_digit
+
+# ---------------------------------------------------------------------------
+# Main entry point: prompts user for ISBN and length, then validates input
+# ---------------------------------------------------------------------------
 def main():
     user_input = input('Enter ISBN and length: ')
     values = user_input.split(',')
+    # Parse the comma-separated ISBN and numeric length, handling bad input
     try:
         isbn = values[0]
         length = int(values[1])
@@ -148,4 +170,7 @@ def main():
     else:
         print('Length should be 10 or 13.')
 
+# ---------------------------------------------------------------------------
+# Run the ISBN validator program
+# ---------------------------------------------------------------------------
 main()

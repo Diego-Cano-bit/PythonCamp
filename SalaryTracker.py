@@ -1,4 +1,16 @@
+# ---------------------------------------------------------------------------
+# Commented by Antigravity
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# Class: Employee
+# Tracks an employee's name, job level, and salary using properties to
+# enforce type checks, valid levels, promotions only, and minimum salaries.
+# ---------------------------------------------------------------------------
 class Employee:
+    # -----------------------------------------------------------------------
+    # Class attribute: minimum base salary for each valid employee level
+    # -----------------------------------------------------------------------
     _base_salaries = {
         'trainee': 1000,
         'junior': 2000,
@@ -6,16 +18,26 @@ class Employee:
         'senior': 4000,
     }
 
+    # -----------------------------------------------------------------------
+    # Constructor: sets name and level (which also sets the initial salary)
+    # -----------------------------------------------------------------------
     def __init__(self, name, level):
         self.name = name
         self.level = level
 
+    # -----------------------------------------------------------------------
+    # String representations: user-friendly (__str__) and developer (__repr__)
+    # -----------------------------------------------------------------------
     def __str__(self):
         return f'{self.name}: {self.level}'
 
     def __repr__(self):
         return f'Employee({self.name!r}, {self.level!r})'
 
+    # -----------------------------------------------------------------------
+    # Property: name
+    # Gets or validates and sets the employee's name (must be a string).
+    # -----------------------------------------------------------------------
     @property
     def name(self):
         return self._name
@@ -26,6 +48,11 @@ class Employee:
             raise TypeError("'name' must be a string.")
         self._name = new_name
 
+    # -----------------------------------------------------------------------
+    # Property: level
+    # Gets or updates the employee's level. Prevents invalid levels,
+    # duplicate levels, or demotions, and updates salary to the new base.
+    # -----------------------------------------------------------------------
     @property
     def level(self):
         return self._level
@@ -44,6 +71,11 @@ class Employee:
         self._level = new_level
         self.salary = Employee._base_salaries[new_level]
 
+    # -----------------------------------------------------------------------
+    # Property: salary
+    # Gets or updates the employee's salary, ensuring it is a number and at
+    # least the minimum base salary for the current level.
+    # -----------------------------------------------------------------------
     @property
     def salary(self):
         return self._salary
@@ -56,6 +88,9 @@ class Employee:
             raise ValueError(f'Salary cannot be lower than minimum salary ${Employee._base_salaries[self.level]:.2f}.')
         self._salary = new_salary
 
+# ---------------------------------------------------------------------------
+# Example usage: create an employee, promote them, and give them a raise
+# ---------------------------------------------------------------------------
 charlie_brown = Employee('Charlie Brown', 'trainee')
 print(charlie_brown)
 print(f'Base salary: ${charlie_brown.salary:.2f}')
